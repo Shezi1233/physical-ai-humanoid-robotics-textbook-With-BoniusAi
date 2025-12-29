@@ -21,7 +21,7 @@ const config: Config = {
 
   // Production URL
   url: 'https://yourusername.github.io',
-  baseUrl: '/BoniusAI/',
+  baseUrl: '/physical-ai-humanoid-robotics-textbook-With-BoniusAi/',
 
   // GitHub Pages Deployment
   organizationName: 'yourusername',
