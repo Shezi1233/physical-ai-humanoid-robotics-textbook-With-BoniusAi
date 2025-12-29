@@ -1,0 +1,436 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://yourdomain.com/schemas/docusaurus-config.schema.json",
+  "title": "Docusaurus Configuration Schema",
+  "description": "JSON Schema for Docusaurus 3.x configuration file",
+  "type": "object",
+  "required": ["title", "url", "baseUrl", "themeConfig"],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 50,
+      "description": "Site title displayed in navbar and browser tab"
+    },
+    "tagline": {
+      "type": "string",
+      "maxLength": 100,
+      "description": "Short description below title"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://",
+      "description": "Production site URL"
+    },
+    "baseUrl": {
+      "type": "string",
+      "pattern": "^/.*/$|^/$",
+      "description": "Base path for the site (e.g., / or /docs/)"
+    },
+    "onBrokenLinks": {
+      "type": "string",
+      "enum": ["throw", "warn", "ignore"],
+      "default": "throw",
+      "description": "Behavior when broken links are detected"
+    },
+    "onBrokenMarkdownLinks": {
+      "type": "string",
+      "enum": ["throw", "warn", "ignore"],
+      "default": "warn",
+      "description": "Behavior when broken markdown links are detected"
+    },
+    "favicon": {
+      "type": "string",
+      "description": "Path to favicon (relative to static directory)"
+    },
+    "organizationName": {
+      "type": "string",
+      "description": "GitHub organization or user name"
+    },
+    "projectName": {
+      "type": "string",
+      "description": "GitHub repository name"
+    },
+    "deploymentBranch": {
+      "type": "string",
+      "default": "gh-pages",
+      "description": "Branch for GitHub Pages deployment"
+    },
+    "trailingSlash": {
+      "type": "boolean",
+      "description": "Whether to add trailing slashes to URLs"
+    },
+    "i18n": {
+      "type": "object",
+      "required": ["defaultLocale", "locales"],
+      "properties": {
+        "defaultLocale": {
+          "type": "string",
+          "description": "Default locale for the site"
+        },
+        "locales": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "description": "List of supported locales"
+        }
+      }
+    },
+    "presets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": [
+          {
+            "type": "string",
+            "description": "Preset name (e.g., @docusaurus/preset-classic)"
+          },
+          {
+            "type": "object",
+            "description": "Preset configuration"
+          }
+        ]
+      },
+      "description": "Docusaurus presets"
+    },
+    "plugins": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2
+          }
+        ]
+      },
+      "description": "Additional plugins"
+    },
+    "themes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Additional themes"
+    },
+    "scripts": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "object",
+            "required": ["src"],
+            "properties": {
+              "src": {
+                "type": "string"
+              },
+              "async": {
+                "type": "boolean"
+              },
+              "defer": {
+                "type": "boolean"
+              }
+            }
+          }
+        ]
+      },
+      "description": "External scripts to load"
+    },
+    "stylesheets": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "object",
+            "required": ["href"],
+            "properties": {
+              "href": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
+      "description": "External stylesheets to load"
+    },
+    "themeConfig": {
+      "type": "object",
+      "required": ["navbar"],
+      "properties": {
+        "navbar": {
+          "$ref": "#/definitions/NavbarConfig"
+        },
+        "footer": {
+          "$ref": "#/definitions/FooterConfig"
+        },
+        "algolia": {
+          "$ref": "#/definitions/AlgoliaConfig"
+        },
+        "colorMode": {
+          "type": "object",
+          "properties": {
+            "defaultMode": {
+              "type": "string",
+              "enum": ["light", "dark"],
+              "default": "light"
+            },
+            "disableSwitch": {
+              "type": "boolean",
+              "default": false
+            },
+            "respectPrefersColorScheme": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        },
+        "docs": {
+          "type": "object",
+          "properties": {
+            "sidebar": {
+              "type": "object",
+              "properties": {
+                "hideable": {
+                  "type": "boolean",
+                  "default": false
+                },
+                "autoCollapseCategories": {
+                  "type": "boolean",
+                  "default": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "customFields": {
+      "type": "object",
+      "description": "Custom fields for use in components"
+    },
+    "headTags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["tagName", "attributes"],
+        "properties": {
+          "tagName": {
+            "type": "string"
+          },
+          "attributes": {
+            "type": "object"
+          }
+        }
+      },
+      "description": "Custom HTML tags to inject in <head>"
+    }
+  },
+  "definitions": {
+    "NavbarConfig": {
+      "type": "object",
+      "required": ["items"],
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Title displayed in navbar"
+        },
+        "logo": {
+          "type": "object",
+          "required": ["src", "alt"],
+          "properties": {
+            "src": {
+              "type": "string",
+              "description": "Path to logo image"
+            },
+            "alt": {
+              "type": "string",
+              "description": "Alt text for logo"
+            },
+            "href": {
+              "type": "string",
+              "description": "Link URL when logo is clicked"
+            },
+            "target": {
+              "type": "string",
+              "enum": ["_blank", "_self"]
+            },
+            "width": {
+              "type": "number"
+            },
+            "height": {
+              "type": "number"
+            }
+          }
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/NavbarItem"
+          },
+          "minItems": 1
+        },
+        "hideOnScroll": {
+          "type": "boolean",
+          "default": false
+        },
+        "style": {
+          "type": "string",
+          "enum": ["primary", "dark"]
+        }
+      }
+    },
+    "NavbarItem": {
+      "type": "object",
+      "oneOf": [
+        {
+          "properties": {
+            "type": {
+              "const": "doc"
+            },
+            "docId": {
+              "type": "string"
+            },
+            "label": {
+              "type": "string"
+            },
+            "position": {
+              "type": "string",
+              "enum": ["left", "right"]
+            }
+          },
+          "required": ["type", "docId", "label"]
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "docSidebar"
+            },
+            "sidebarId": {
+              "type": "string"
+            },
+            "label": {
+              "type": "string"
+            },
+            "position": {
+              "type": "string",
+              "enum": ["left", "right"]
+            }
+          },
+          "required": ["type", "sidebarId", "label"]
+        },
+        {
+          "properties": {
+            "href": {
+              "type": "string"
+            },
+            "label": {
+              "type": "string"
+            },
+            "position": {
+              "type": "string",
+              "enum": ["left", "right"]
+            }
+          },
+          "required": ["href", "label"]
+        }
+      ]
+    },
+    "FooterConfig": {
+      "type": "object",
+      "properties": {
+        "style": {
+          "type": "string",
+          "enum": ["dark", "light"],
+          "default": "dark"
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["title", "items"],
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["label"],
+                  "properties": {
+                    "label": {
+                      "type": "string"
+                    },
+                    "href": {
+                      "type": "string"
+                    },
+                    "to": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "copyright": {
+          "type": "string",
+          "description": "Copyright notice in footer"
+        },
+        "logo": {
+          "type": "object",
+          "properties": {
+            "src": {
+              "type": "string"
+            },
+            "alt": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "AlgoliaConfig": {
+      "type": "object",
+      "required": ["appId", "apiKey", "indexName"],
+      "properties": {
+        "appId": {
+          "type": "string",
+          "description": "Algolia application ID"
+        },
+        "apiKey": {
+          "type": "string",
+          "description": "Algolia search API key (public)"
+        },
+        "indexName": {
+          "type": "string",
+          "description": "Algolia index name"
+        },
+        "contextualSearch": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable contextual search for versioned docs"
+        },
+        "searchParameters": {
+          "type": "object",
+          "description": "Additional Algolia search parameters"
+        }
+      }
+    }
+  }
+}

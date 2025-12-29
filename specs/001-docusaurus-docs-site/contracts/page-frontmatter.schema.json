@@ -1,0 +1,105 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://yourdomain.com/schemas/page-frontmatter.schema.json",
+  "title": "Page Frontmatter Schema",
+  "description": "JSON Schema for MDX page frontmatter in Docusaurus documentation",
+  "type": "object",
+  "required": ["title"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "Unique page identifier (alphanumeric + hyphens)"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "description": "Page title displayed in sidebar and browser tab"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 50,
+      "maxLength": 160,
+      "description": "SEO meta description (optimal: 150-160 characters)"
+    },
+    "keywords": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 10,
+      "uniqueItems": true,
+      "description": "SEO keywords for search indexing"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 5,
+      "uniqueItems": true,
+      "description": "Categorization tags for filtering"
+    },
+    "sidebar_position": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Order within module sidebar"
+    },
+    "sidebar_label": {
+      "type": "string",
+      "maxLength": 50,
+      "description": "Custom label for sidebar (overrides title)"
+    },
+    "hide_table_of_contents": {
+      "type": "boolean",
+      "default": false,
+      "description": "Hide right-side table of contents"
+    },
+    "hide_title": {
+      "type": "boolean",
+      "default": false,
+      "description": "Hide page title at top of content"
+    },
+    "image": {
+      "type": "string",
+      "pattern": "^(/|https?://).*\\.(png|jpg|jpeg|gif|webp|svg)$",
+      "description": "Open Graph image for social sharing (absolute URL or path starting with /)"
+    },
+    "author": {
+      "type": "string",
+      "maxLength": 50,
+      "description": "Content author name"
+    },
+    "custom_edit_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Custom 'Edit this page' URL (overrides default)"
+    },
+    "last_update": {
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string",
+          "format": "date",
+          "description": "Last update date (YYYY-MM-DD)"
+        },
+        "author": {
+          "type": "string",
+          "description": "Last update author"
+        }
+      }
+    },
+    "draft": {
+      "type": "boolean",
+      "default": false,
+      "description": "Mark page as draft (hidden in production)"
+    },
+    "unlisted": {
+      "type": "boolean",
+      "default": false,
+      "description": "Hide page from sidebar but keep accessible via URL"
+    }
+  },
+  "additionalProperties": false
+}
