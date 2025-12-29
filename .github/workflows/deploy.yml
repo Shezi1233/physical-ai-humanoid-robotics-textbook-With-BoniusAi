@@ -52,24 +52,8 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url }}   # Yeh already URL set karta hai
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-
-  notify:
-    name: Notify
-    needs: [build, deploy]
-    runs-on: ubuntu-latest
-    if: always()
-    steps:
-      - name: Check deployment status
-        run: |
-          if [ "${{ needs.deploy.result }}" == "success" ]; then
-            echo "Deployment successful!"
-            echo "Site URL: ${{ needs.deploy.outputs.page_url }}"
-          else
-            echo "Deployment failed or was skipped."
-            exit 1
-          fi
